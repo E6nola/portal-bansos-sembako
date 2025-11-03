@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script type="text/JavaScript"src="js/atur1.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subsidi Sembako Rakyat Miskin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F9FBE7;
+      color: #3E2723;
+    }
+
+    .navbar {
+      background-color: #4CAF50 !important;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover, .dropdown-item:hover {
+      color: #F9FBE7 !important;
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 5px;
+    }
+
+    .dropdown-menu {
+      background-color: #E8F5E9;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .dropdown-item {
+      color: #2E7D32 !important;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: #2E7D32 !important;
+      color: #fff !important;
+    }
+
+    .jumbotron {
+      background: linear-gradient(135deg, #A8E063, #56AB2F);
+      color: #3E2723;
+      text-align: center;
+      padding: 60px 20px;
+      margin-bottom: 0;
+    }
+
+    .jumbotron h1 {
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .jumbotron p.lead {
+      font-size: 1.2rem;
+      color: #2E7D32;
+    }
+
+    .btn-primary {
+      background-color: #4CAF50;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #2E7D32;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-primary {
+      color: #2E7D32;
+      border-color: #2E7D32;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #2E7D32;
+      color: #fff;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background-color: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .card h5 {
+      color: #388E3C;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #6B4F4F;
+    }
+
+    #produk {
+      background-color: #F9FBE7;
+    }
+
+    #produk h2 {
+      color: #2E7D32;
+    }
+
+    footer {
+      background-color: #3E2723;
+      color: #F1F8E9;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-primary {
+      color: #3E2723 !important;
+    }
+
+    .btn-primary {
+      background-color: #3E2723 !important;
+      border: none !important;
+    }
+
+    .btn-primary:hover {
+      background-color: #3E2723 !important;
+    }
+
+    .btn-outline-primary {
+      color: #3E2723 !important;
+      border-color: #3E2723 !important;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #3E2723 !important;
+      color: #fff !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+  <div class="container-fluid">
+    
+    <a class="navbar-brand fw-semibold" href="#">Subsidi Sembako Rakyat Miskin</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Beranda</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Registrasi</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Login</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Informasi
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Daftar Penerima</a></li>
+            <li><a class="dropdown-item" href="#">Jadwal Penyaluran</a></li>
+            <li><a class="dropdown-item" href="#">Jenis Bantuan</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Laporan</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Kontak</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="promo.html">Promo</a>
+        </li>
+
+
+      </ul>
+
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Cari data..." aria-label="Search">
+        <button class="btn btn-light" type="submit">Cari</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="jumbotron fade-top">
+  <h1 class="display-4">Selamat Datang</h1>
+  <p class="lead">Barang akan dikirim langsung dari pemerintah daerah</p>
+  <hr class="my-4 w-25 mx-auto" style="border-color:#3E2723;">
+  <p>Scroll Kebawah Untuk Melihat Semua Produk</p>
+</div>
+
+
+<section id="produk" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-2" style="color:#2E7D32;">Daftar Bantuan Sembako Lengkap</h2>
+    <p class="text-center mb-5" style="color:#388E3C; font-size: 0.9rem;">
+      Kalau butuh sembako yang lain atau mau request, silahkan ke kontak.
+    </p>
+
+    <div class="d-flex flex-column gap-4">
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/beras.jpg" class="img-fluid rounded-start" alt="Beras">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Beras</h5>
+              <p class="text-muted">5 Kg beras premium untuk keluarga penerima manfaat.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/gula.jpg" class="img-fluid rounded-start" alt="Gula Pasir">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Gula Pasir</h5>
+              <p class="text-muted">1 Kg gula pasir bersubsidi untuk penerima bantuan.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/minyak.webp" class="img-fluid rounded-start" alt="Minyak Goreng">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Minyak Goreng</h5>
+              <p class="text-muted">1 liter minyak goreng kemasan dari pemerintah daerah.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/susu.jpg" class="img-fluid rounded-start" alt="Susu">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Susu</h5>
+              <p class="text-muted">1 liter susu UHT bergizi tinggi untuk anak-anak dan lansia.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/telor ayam.webp" class="img-fluid rounded-start" alt="Telur Ayam">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Telur Ayam</h5>
+              <p class="text-muted">1 Kg telur ayam segar dikirim langsung dari peternak daerah.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/daging ayam.jpg" class="img-fluid rounded-start" alt="Daging Ayam">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Daging Ayam</h5>
+              <p class="text-muted">1 Kg daging ayam segar hasil kerja sama peternak lokal.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/daging sapi.jpg" class="img-fluid rounded-start" alt="Daging Sapi">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Daging Sapi</h5>
+              <p class="text-muted">500 gram daging sapi segar untuk kebutuhan protein keluarga.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/mentega.webp" class="img-fluid rounded-start" alt="Mentega">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Mentega</h5>
+              <p class="text-muted">500 gram mentega kemasan sebagai bahan pelengkap dapur.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/bawang merah.jpg" class="img-fluid rounded-start" alt="Bawang Merah">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Bawang Merah</h5>
+              <p class="text-muted">250 gram bawang merah segar hasil panen petani lokal.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/bawang putih.jpg" class="img-fluid rounded-start" alt="Bawang Putih">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Bawang Putih</h5>
+              <p class="text-muted">250 gram bawang putih sebagai bahan pokok dapur rumah tangga.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/garam.jpg" class="img-fluid rounded-start" alt="Garam">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Garam</h5>
+              <p class="text-muted">500 gram garam beryodium untuk menjaga kesehatan keluarga.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+      <div class="card fade-in position-relative p-3" style="border-radius:15px; overflow:hidden;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4">
+            <img src="asset/gas.webp" class="img-fluid rounded-start" alt="Gas LPG 3KG">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="fw-bold" style="color:#2E7D32;">Gas 3KG</h5>
+              <p class="text-muted">Subsidi gas LPG 3kg untuk keluarga penerima manfaat wilayah non-gas.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="add-btn">
+          <span class="plus-icon">+</span>
+          <span class="add-text">Tambah ke Keranjang</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  
+<style>
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-in.fade-out {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  .add-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 70px;
+    background-color: #3E2723;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .add-btn:hover {
+    background-color: #6B4F4F;
+    width: 180px;
+  }
+
+  .plus-icon {
+    font-size: 1.8rem;
+    transition: opacity 0.3s ease;
+  }
+
+  .add-text {
+    opacity: 0;
+    font-size: 0.9rem;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .add-btn:hover .plus-icon {
+    opacity: 0;
+  }
+
+  .add-btn:hover .add-text {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.classList.remove('fade-out');
+      } else {
+        entry.target.classList.remove('visible');
+        entry.target.classList.add('fade-out');
+      }
+    });
+  }, { threshold: 0.2 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+
+
+<script>
+
+  const header = document.querySelector('.jumbotron');
+  window.addEventListener('load', () => {
+    header.classList.add('visible');
+  });
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      header.classList.add('fade-out');
+    } else {
+      header.classList.remove('fade-out');
+    }
+  });
+</script>
+
+
+<style>
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+
+
+
+  <style>
+  .add-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 70px;
+    background-color: #3E2723;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .add-btn:hover {
+    background-color: #6B4F4F;
+    width: 180px;
+  }
+
+  .plus-icon {
+    font-size: 1.8rem;
+    transition: opacity 0.3s ease;
+  }
+
+  .add-text {
+    opacity: 0;
+    font-size: 0.9rem;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .add-btn:hover .plus-icon {
+    opacity: 0;
+  }
+
+  .add-btn:hover .add-text {
+    opacity: 1;
+  }
+</style>
+
+</section>
+
+
+<style>
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<footer>
+  <p class="mb-0">© 2025 Website Pemerintah Daerah. All rights reserved.</p>
+  <p class="mb-0">Muhammad Sultan Hafidz Herawan - A12  2024.07163</p>
+  <span id="clock"></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
