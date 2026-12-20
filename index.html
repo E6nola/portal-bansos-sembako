@@ -1,213 +1,606 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Bansos Sembako — Digital Social Aid Transparency Portal</title>
+  <title>Portal Bansos Sembako: Transparansi Distribusi Pangan Kota Semarang</title>
+  <meta name="description" content="Portal transparansi distribusi bantuan sosial sembako Kota Semarang: verifikasi NIK penerima manfaat, katalog komoditas bersubsidi, jadwal gudang posko, dan laporan pengawasan warga." />
   <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="civic-header">
-    <div class="container header-inner">
-      <div class="civic-brand">
-        <div class="civic-seal" aria-hidden="true">PB</div>
-        <div>
-          <h1 class="brand-name">Portal Bansos Sembako</h1>
-          <p class="brand-tagline">Municipal Social Aid Distribution &amp; Public Transparency Ledger</p>
-        </div>
+<body id="top">
+  <a class="skip-link" href="#main-content">Lompat ke konten utama</a>
+
+  <header class="sn-header">
+    <div class="sn-container sn-header-inner">
+      <div class="sn-brand-group">
+        <a href="#top" class="sn-wordmark">
+          P<span class="sn-solar-o" aria-hidden="true"></span><span class="sr-only">O</span>RTAL BANSOS
+        </a>
+        <span class="sn-edition-stamp">Kota Semarang · Triwulan IV 2026</span>
       </div>
 
-      <nav class="header-nav" aria-label="Primary sections">
-        <a href="#lookup-section">Beneficiary Lookup</a>
-        <a href="#kpi-section">Regional Allocation</a>
-        <a href="#tracker-section">Warehouse Tracker</a>
-        <a href="#verification-section">Citizen Verification</a>
+      <nav class="sn-nav" aria-label="Navigasi utama">
+        <a href="#broadsheet" class="is-active">Ringkasan</a>
+        <a href="#katalog">Komoditas</a>
+        <a href="#distribusi">Distribusi</a>
+        <a href="#pengawasan">Pengawasan</a>
+        <a href="#panduan">Panduan</a>
       </nav>
+
+      <div class="sn-clock-badge tabular" aria-label="Waktu setempat WIB">
+        <span class="sn-dot sn-dot-solar" aria-hidden="true"></span>
+        <span id="live-clock">--:--:-- WIB</span>
+      </div>
     </div>
   </header>
 
-  <main class="container main-stack">
-    <!-- Hero + NIK / District Lookup Simulator -->
-    <section id="lookup-section" class="panel lookup-panel" aria-labelledby="lookup-title">
-      <div class="lookup-grid">
-        <div class="lookup-intro">
-          <p class="eyebrow">Public Eligibility &amp; Dispatch Verification</p>
-          <h2 id="lookup-title" class="section-heading">Beneficiary NIK &amp; District Lookup</h2>
-          <p class="lead-copy">
-            Verify household social aid allocation, batch warehouse dispatch status, and pickup post schedules using a 16-digit NIK or municipal district name.
-          </p>
+  <main id="main-content">
+    <!-- BAND 1: GOLDEN SYMMETRY PHI SPLIT (61.8% Broadsheet : 38.2% Tri-Band Column) -->
+    <section id="broadsheet" class="phi-hero-section" aria-labelledby="hero-heading">
+      <div class="sn-container phi-grid">
+        <!-- 61.8% Daylight Civic Editorial Broadsheet -->
+        <div class="broadsheet-col">
+          <div class="broadsheet-masthead">
+            <span class="broadsheet-spine sn-vertical-rl" aria-hidden="true">TRIWULAN IV · SEMARANG</span>
+            <div class="broadsheet-headline-wrap">
+              <h1 id="hero-heading" class="hero-title">Penyaluran Pangan Bersubsidi.</h1>
+              <p class="hero-lead">
+                Buku besar terbuka distribusi bantuan sembako pada lima kecamatan Kota Semarang. Periksa status NIK keluarga penerima manfaat, takaran komoditas fisik, serta realisasi pengiriman gudang posko.
+              </p>
+            </div>
+          </div>
 
-          <form id="lookup-form" class="lookup-form" novalidate>
-            <label for="lookup-input" class="field-label">16-Digit NIK or District Name</label>
-            <div class="lookup-input-row">
-              <input id="lookup-input" type="text" class="input mono-num"
-                placeholder="Enter NIK (e.g. 3374011205880004) or District"
-                autocomplete="off" />
-              <button type="submit" id="btn-lookup" class="btn btn-primary">Check Status</button>
+          <!-- Swiss Financial Broadsheet Monumental Stat (Zero Boxed 4-KPI Grid) -->
+          <div id="kpi-broadsheet" class="broadsheet-kpi-block" aria-live="polite">
+            <div class="monumental-stat">
+              <div class="monumental-figure-wrap">
+                <div class="monumental-num tabular" id="kpi-distributed">7.055</div>
+                <div class="monumental-label">Paket Tersalurkan</div>
+              </div>
+              <div class="monumental-edge-tag sn-vertical-rl tabular" id="kpi-rate-tag">85,0% CAPAIAN</div>
+            </div>
+
+            <div class="bare-metrics-row">
+              <div class="bare-metric">
+                <span class="bare-metric-label">Target KPM</span>
+                <span class="bare-metric-val tabular" id="kpi-target">8.300</span>
+                <span class="bare-metric-sub">5 kecamatan aktif</span>
+              </div>
+              <div class="bare-metric">
+                <span class="bare-metric-label">Batch Gudang</span>
+                <span class="bare-metric-val tabular" id="kpi-batches">6</span>
+                <span class="bare-metric-sub">Manifest logistik</span>
+              </div>
+              <div class="bare-metric">
+                <span class="bare-metric-label">Paket Penuh</span>
+                <span class="bare-metric-val tabular" id="kpi-package-val">Rp 245.000</span>
+                <span class="bare-metric-sub">6 komoditas inti</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Swiss Proportional Composition Tape -->
+          <div class="composition-block">
+            <div class="composition-head">
+              <span class="composition-title">Komposisi Realisasi Distribusi Triwulan IV</span>
+              <span class="composition-meta tabular" id="composition-summary">7.055 tersalur dari 8.300 alokasi KPM</span>
+            </div>
+            <div class="composition-tape" id="composition-tape" role="img" aria-label="Proporsi realisasi distribusi: 85 persen tersalurkan, 9,2 persen dalam proses, 5,8 persen terjadwal">
+              <div class="tape-seg tape-seg-ink tabular" style="width: 85%;">Tersalurkan · 85,0%</div>
+              <div class="tape-seg tape-seg-solar tabular" style="width: 9.2%;">9,2%</div>
+              <div class="tape-seg tape-seg-stone tabular" style="width: 5.8%;">5,8%</div>
+            </div>
+            <div class="composition-legend tabular" id="composition-legend">
+              <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-ink);"></i>Tersalurkan: 7.055 paket</span>
+              <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-solar); border: 1px solid var(--sn-ink);"></i>Dalam Pengiriman &amp; Audit: 765 paket</span>
+              <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-stone); border: 1px solid var(--sn-hairline);"></i>Terjadwal Posko: 480 paket</span>
+            </div>
+          </div>
+
+          <!-- Lead Real Commodity Photography Plate (Sharp 0px, fetchpriority="high") -->
+          <article class="lead-plate" aria-label="Sorotan komoditas utama paket standar">
+            <div class="lead-photo-frame">
+              <img
+                src="asset/beras.jpg"
+                alt="Beras medium kualitas standar bantuan sosial sembako Kota Semarang dalam takaran 5 kilogram"
+                width="900"
+                height="900"
+                fetchpriority="high"
+              />
+              <span class="edge-quota-strip sn-vertical-rl tabular">5 KG · RP 72K</span>
+            </div>
+            <div class="lead-plate-copy">
+              <div>
+                <h2 class="lead-plate-heading">Paket Standar 6 Komoditas Inti</h2>
+                <p class="lead-plate-desc">
+                  Setiap keluarga penerima manfaat paket penuh menerima beras medium 5 Kg, minyak goreng 2 L, gula pasir 1 Kg, telur ayam 1 Kg, daging sapi 0,5 Kg, dan susu UHT 1 L yang ditimbang ulang di posko kelurahan.
+                </p>
+              </div>
+              <div class="lead-plate-actions">
+                <span class="tabular" style="font-size: 13px; color: var(--sn-muted);">12 komoditas terdaftar dalam audit fisik</span>
+                <a href="#katalog" class="sn-link-inline">
+                  Lihat 12 Komoditas
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 38.2% Tri-Band Eligibility Check & Package Simulator Column -->
+        <aside class="triband-col" aria-label="Verifikasi NIK dan simulator paket bantuan">
+          <!-- Band 1: Pure White Interactive Form Workspace -->
+          <div class="triband-top">
+            <div class="triband-tabs" role="tablist" aria-label="Mode verifikasi dan simulasi">
+              <button type="button" role="tab" id="tab-lookup" class="sn-tab" aria-selected="true" aria-controls="panel-lookup">
+                Cek NIK &amp; KPM
+              </button>
+              <button type="button" role="tab" id="tab-simulator" class="sn-tab" aria-selected="false" aria-controls="panel-simulator">
+                Simulator Paket
+              </button>
+            </div>
+
+            <!-- Panel 1: NIK / District Lookup -->
+            <div id="panel-lookup" class="triband-panel" role="tabpanel" aria-labelledby="tab-lookup">
+              <form id="lookup-form" novalidate>
+                <div class="sn-field">
+                  <label for="lookup-input" class="sn-label">16 Digit NIK, Nama KPM, atau Kecamatan</label>
+                  <input
+                    id="lookup-input"
+                    type="text"
+                    class="sn-underline-input tabular"
+                    placeholder="Contoh: 3374011205880004 atau Banyumanik"
+                    autocomplete="off"
+                  />
+                </div>
+              </form>
+
+              <div class="sn-field">
+                <label for="lookup-tier" class="sn-label">Kategori Penerima (Pratinjau Hak)</label>
+                <select id="lookup-tier" class="sn-underline-select">
+                  <option value="auto">Sesuai Data NIK Terdaftar</option>
+                  <option value="penuh">Paket Sembako Penuh (6 Item)</option>
+                  <option value="prioritas">Paket Sembako Prioritas (8 Item)</option>
+                  <option value="reguler">Paket Sembako Reguler (4 Item)</option>
+                </select>
+              </div>
+
+              <div class="sample-group">
+                <span class="sample-caption">Uji Cepat NIK Terdaftar (Kota Semarang)</span>
+                <div class="sample-list" id="sample-buttons">
+                  <button type="button" class="sn-chip tabular is-selected" data-sample="3374011205880004">Semarang Tengah · 0004</button>
+                  <button type="button" class="sn-chip tabular" data-sample="3374112408910002">Banyumanik · 0002</button>
+                  <button type="button" class="sn-chip tabular" data-sample="3374060903790007">Pedurungan · 0007</button>
+                  <button type="button" class="sn-chip tabular" data-sample="3374101711840009">Tembalang · 0009</button>
+                  <button type="button" class="sn-chip tabular" data-sample="3374081506820003">Candisari · 0003</button>
+                </div>
+              </div>
+
+              <div id="lookup-error" class="sn-error-box" role="alert" tabindex="-1" hidden></div>
+
+              <div id="lookup-result" class="lookup-result-box" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 2: Interactive Package Quota & Value Simulator -->
+            <div id="panel-simulator" class="triband-panel" role="tabpanel" aria-labelledby="tab-simulator" hidden>
+              <div class="sn-field">
+                <span class="sn-label">Pilih Kategori Keluarga Penerima</span>
+                <div class="tier-discs" id="sim-tier-discs">
+                  <button type="button" class="sn-disc-btn" data-sim-tier="reguler" aria-pressed="false">Reguler</button>
+                  <button type="button" class="sn-disc-btn" data-sim-tier="penuh" aria-pressed="true">Penuh</button>
+                  <button type="button" class="sn-disc-btn" data-sim-tier="prioritas" aria-pressed="false">Prioritas</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <div>
+                  <div class="sn-label">Jumlah Anggota KK</div>
+                  <div style="font-size: 13px; color: var(--sn-muted);">Penyesuaian kuota gizi bulanan</div>
+                </div>
+                <div class="stepper-controls">
+                  <button type="button" id="btn-member-dec" class="sn-hairline-btn" aria-label="Kurangi jumlah anggota keluarga">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <span id="sim-member-count" class="stepper-value tabular">4</span>
+                  <button type="button" id="btn-member-inc" class="sn-hairline-btn" aria-label="Tambah jumlah anggota keluarga">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="sn-label" style="margin-bottom: 6px;">Komoditas Aktif dalam Simulasi</div>
+                <ul id="sim-items-list" class="sim-items-preview"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Band 2: Rising Ink Black [24,24,0,0] Subsidy Allocation Summary -->
+          <div class="triband-summary" data-surface="noir">
+            <div class="summary-row">
+              <span class="summary-key">Status Alokasi</span>
+              <span class="summary-val tabular" id="summary-status">Tersalurkan · BCH-SMG-041</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Rincian Paket</span>
+              <span class="summary-val tabular" id="summary-items">6 Komoditas Inti</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Skema Subsidi</span>
+              <span class="summary-val" id="summary-subsidy">100% APBD Kota Semarang</span>
+            </div>
+            <div class="summary-divider" aria-hidden="true"></div>
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total Nilai Bantuan</span>
+              <span class="summary-total-amount tabular" id="summary-total">Rp 245.000</span>
+            </div>
+          </div>
+
+          <!-- Band 3: Full-Width Sunburst Yellow Primary Action CTA -->
+          <button type="button" id="btn-triband-action" class="triband-cta">
+            <span id="triband-cta-label">Verifikasi Status KPM</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BAND 2: SHARP 0PX COMMODITY ALLOCATION CATALOG (12 REAL PHOTOS) -->
+    <section id="katalog" class="sn-section" aria-labelledby="catalog-heading">
+      <div class="sn-container">
+        <div class="section-header">
+          <div>
+            <h2 id="catalog-heading" class="section-title">Katalog Alokasi Komoditas Sembako</h2>
+            <p class="section-subtitle">
+              Seluruh 12 komoditas bersubsidi yang diaudit pada gudang posko Semarang. Klik tambah untuk menghitung simulasi nilai paket keluarga pada panel kanan.
+            </p>
+          </div>
+          <div id="catalog-filters" class="filter-bar" role="tablist" aria-label="Filter kategori komoditas"></div>
+        </div>
+
+        <div id="commodity-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- BAND 3: REGIONAL DISTRIBUTION CHART & OPEN HAIRLINE WAREHOUSE SCHEDULE -->
+    <section id="distribusi" class="sn-section" aria-labelledby="dist-heading">
+      <div class="sn-container">
+        <div class="section-header">
+          <div>
+            <h2 id="dist-heading" class="section-title">Distribusi Wilayah &amp; Jadwal Gudang Posko</h2>
+            <p class="section-subtitle">
+              Perbandingan target alokasi dan realisasi serah terima di lima kecamatan serta status manifest pengiriman logistik terkini.
+            </p>
+          </div>
+          <span class="ledger-counter tabular" id="cycle-badge">5 Kecamatan · Audit Aktif</span>
+        </div>
+
+        <div class="analytics-phi">
+          <div class="chart-surface">
+            <div class="chart-header">
+              <h3 class="sub-title" style="margin: 0;">Target vs. Tersalurkan per Kecamatan</h3>
+              <div class="chart-legend">
+                <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-hairline);"></i>Target Alokasi</span>
+                <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-ink);"></i>Tersalurkan</span>
+                <span class="legend-chip"><i class="legend-swatch" style="background: var(--sn-solar); border: 1px solid var(--sn-ink);"></i>Perlu Percepatan (&lt;85%)</span>
+              </div>
+            </div>
+            <svg
+              id="allocation-svg"
+              class="allocation-svg"
+              viewBox="0 0 680 280"
+              role="img"
+              aria-label="Grafik perbandingan target alokasi dan paket sembako tersalurkan di lima kecamatan Kota Semarang"
+            ></svg>
+
+            <details class="chart-fallback">
+              <summary>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Lihat Tabel Data Lengkap Kecamatan
+              </summary>
+              <div class="sn-table-scroll" style="margin-top: 12px;">
+                <table class="sn-hairline-table" style="min-width: 420px;">
+                  <thead>
+                    <tr>
+                      <th>Kecamatan</th>
+                      <th>Target KPM</th>
+                      <th>Tersalurkan</th>
+                      <th>Sisa</th>
+                      <th>Capaian</th>
+                    </tr>
+                  </thead>
+                  <tbody id="district-fallback-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <div>
+            <h3 class="sub-title">Indeks Kecamatan (Klik untuk Saring Batch)</h3>
+            <ul id="district-ledger" class="district-ledger"></ul>
+          </div>
+        </div>
+
+        <!-- Open Hairline Warehouse Batch Tracker -->
+        <div id="tracker-section">
+          <div class="tracker-toolbar">
+            <div class="tracker-search-wrap">
+              <label for="tracker-search" class="sn-label">Cari Kode Batch, Kecamatan, atau Posko</label>
+              <input
+                id="tracker-search"
+                type="search"
+                class="sn-underline-input"
+                placeholder="Ketik BCH-SMG-041, Sekayu, atau Pedurungan"
+              />
+            </div>
+            <div id="status-filter-pills" class="filter-bar" role="tablist" aria-label="Saring status pengiriman batch"></div>
+          </div>
+
+          <div class="sn-table-scroll">
+            <table class="sn-hairline-table">
+              <thead>
+                <tr>
+                  <th>Kode Batch</th>
+                  <th>Kecamatan &amp; Posko Pengambilan</th>
+                  <th>Target</th>
+                  <th>Tersalur</th>
+                  <th>Capaian</th>
+                  <th>Status</th>
+                  <th>Pembaruan</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: STONE MIST OFFICIAL ELIGIBILITY GUIDELINES (Plate D Ring Anchor) -->
+    <section id="kriteria" class="guidelines-band" aria-labelledby="guidelines-heading">
+      <svg class="stone-ring-motif" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="90" stroke="#F8B828" stroke-width="44" />
+      </svg>
+
+      <div class="sn-container guidelines-inner">
+        <div class="section-header" style="border-bottom-color: var(--sn-ink);">
+          <div>
+            <h2 id="guidelines-heading" class="section-title">Kriteria Resmi Penerima &amp; Mekanisme Penyaluran</h2>
+            <p class="section-subtitle" style="color: var(--sn-ink);">
+              Standar kelayakan dan tata tertib penyerahan bantuan sosial pangan di seluruh posko kelurahan Kota Semarang.
+            </p>
+          </div>
+        </div>
+
+        <div class="guidelines-grid">
+          <article class="guideline-col">
+            <span class="guideline-num tabular">01</span>
+            <h3 class="guideline-heading">Terdaftar pada DTKS Aktif</h3>
+            <p class="guideline-body">
+              Keluarga penerima manfaat berdomisili di Kota Semarang dengan NIK aktif pada Data Terpadu Kesejahteraan Sosial (desil 1 hingga 4) yang telah disahkan melalui musyawarah kelurahan.
+            </p>
+          </article>
+
+          <article class="guideline-col">
+            <span class="guideline-num tabular">02</span>
+            <h3 class="guideline-heading">Verifikasi Fisik di Posko</h3>
+            <p class="guideline-body">
+              Pengambilan paket wajib menunjukkan e-KTP asli dan Kartu Keluarga sesuai jadwal gelombang posko. Pengambilan dapat diwakilkan oleh anggota keluarga yang tercatat pada satu nomor KK.
+            </p>
+          </article>
+
+          <article class="guideline-col">
+            <span class="guideline-num tabular">03</span>
+            <h3 class="guideline-heading">Penyerahan Utuh Tanpa Pungutan</h3>
+            <p class="guideline-body">
+              Seluruh komoditas diserahkan dalam keadaan tersegel dan bebas biaya administrasi. Selisih timbangan, penggantian item tanpa berita acara, atau keterlambatan wajib dicatat pada buku pengawasan warga.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: CITIZEN VERIFICATION & FIELD OVERSIGHT -->
+    <section id="pengawasan" class="sn-section" aria-labelledby="verify-heading">
+      <div class="sn-container">
+        <div class="section-header">
+          <div>
+            <h2 id="verify-heading" class="section-title">Pengawasan Warga &amp; Laporan Lapangan</h2>
+            <p class="section-subtitle">
+              Pengurus RT/RW dan warga penerima dapat mencatat verifikasi fisik paket di posko. Catatan tersimpan secara persisten pada peramban lokal.
+            </p>
+          </div>
+          <span class="ledger-counter tabular" id="verify-count-badge">2 Laporan Tercatat</span>
+        </div>
+
+        <div class="oversight-phi">
+          <form id="verify-form" class="verify-form" novalidate>
+            <div id="verify-error" class="sn-error-box" role="alert" tabindex="-1" hidden></div>
+
+            <div class="form-grid-2">
+              <div class="sn-field">
+                <label for="verify-batch" class="sn-label">Kode Batch Gudang</label>
+                <select id="verify-batch" class="sn-underline-select" required></select>
+              </div>
+              <div class="sn-field">
+                <label for="verify-district" class="sn-label">Kecamatan</label>
+                <select id="verify-district" class="sn-underline-select" required>
+                  <option value="Semarang Tengah">Semarang Tengah</option>
+                  <option value="Banyumanik">Banyumanik</option>
+                  <option value="Pedurungan">Pedurungan</option>
+                  <option value="Candisari">Candisari</option>
+                  <option value="Tembalang">Tembalang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="sn-field">
+                <label for="verify-name" class="sn-label">Nama Warga / Pengurus RT</label>
+                <input id="verify-name" type="text" class="sn-underline-input" placeholder="Budi Santoso (RT 04)" required />
+              </div>
+              <div class="sn-field">
+                <label for="verify-status" class="sn-label">Kondisi Lapangan</label>
+                <select id="verify-status" class="sn-underline-select" required>
+                  <option value="Terverifikasi Lengkap">Terverifikasi Lengkap</option>
+                  <option value="Keterlambatan Jadwal">Keterlambatan Jadwal</option>
+                  <option value="Selisih Jumlah">Selisih Jumlah</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sn-field">
+              <label for="verify-notes" class="sn-label">Catatan Pemeriksaan Fisik</label>
+              <textarea
+                id="verify-notes"
+                rows="3"
+                class="sn-underline-textarea"
+                placeholder="Tuliskan hasil timbang ulang beras, kondisi segel minyak, atau ketertiban antrean posko."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-verify" class="sn-btn-primary">Catat Laporan Lapangan</button>
+              <button type="button" id="btn-reset-reports" class="sn-btn-secondary">Reset Log Lokal</button>
             </div>
           </form>
 
-          <div class="sample-bar">
-            <span class="sample-label">One-Click Sample IDs:</span>
-            <div class="sample-buttons" id="sample-buttons">
-              <button type="button" class="sample-btn" data-sample="3374011205880004">3374011205880004 · Semarang Tengah</button>
-              <button type="button" class="sample-btn" data-sample="3374112408910002">3374112408910002 · Banyumanik</button>
-              <button type="button" class="sample-btn" data-sample="3374060903790007">3374060903790007 · Pedurungan</button>
-              <button type="button" class="sample-btn" data-sample="3374101711840009">3374101711840009 · Tembalang</button>
+          <div style="min-width: 0;">
+            <h3 class="sub-title">Buku Besar Verifikasi Publik</h3>
+            <div class="sn-table-scroll">
+              <table class="sn-hairline-table" style="min-width: 560px;">
+                <thead>
+                  <tr>
+                    <th>Batch &amp; Wilayah</th>
+                    <th>Pelapor</th>
+                    <th>Kondisi</th>
+                    <th>Catatan Lapangan</th>
+                  </tr>
+                </thead>
+                <tbody id="verify-table-body"></tbody>
+              </table>
             </div>
           </div>
-        </div>
-
-        <div id="lookup-result" class="lookup-result" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- Regional Distribution KPIs & SVG Allocation Chart -->
-    <section id="kpi-section" class="panel" aria-labelledby="kpi-title">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Cycle Q4 · Municipal Audit</p>
-          <h2 id="kpi-title" class="section-heading">Regional Distribution KPIs &amp; Allocation</h2>
-        </div>
-        <span class="pill-badge" id="cycle-badge">5 Districts · Active Audit</span>
-      </div>
-
-      <div class="kpi-grid" id="kpi-grid"></div>
-
-      <div class="allocation-layout">
-        <div class="chart-card">
-          <div class="chart-head">
-            <h3 class="sub-heading">Allocated vs. Distributed Packages by District</h3>
-            <div class="legend-row">
-              <span class="legend-item"><i class="swatch swatch-alloc"></i>Allocated</span>
-              <span class="legend-item"><i class="swatch swatch-dist"></i>Distributed</span>
-            </div>
-          </div>
-          <svg id="allocation-svg" class="allocation-svg" viewBox="0 0 640 260" role="img" aria-label="District social aid allocation vs distribution bar chart"></svg>
-        </div>
-
-        <div class="commodity-card">
-          <h3 class="sub-heading">Standard Monthly Household Ration</h3>
-          <p class="muted-note">Verified physical goods dispatched per eligible household package:</p>
-          <div class="commodity-grid" id="commodity-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- Batch Warehouse Tracker Table -->
-    <section id="tracker-section" class="panel" aria-labelledby="tracker-title">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Logistics Chain</p>
-          <h2 id="tracker-title" class="section-heading">Batch Warehouse Tracker</h2>
+    <!-- BAND 6: AUTHENTIC CIVIC FAQ -->
+    <section id="panduan" class="sn-section" aria-labelledby="faq-heading">
+      <div class="sn-container">
+        <div class="section-header">
+          <div>
+            <h2 id="faq-heading" class="section-title">Pertanyaan Umum Penyaluran Bansos</h2>
+            <p class="section-subtitle">
+              Jawaban ringkas mengenai pengecekan NIK, syarat pengambilan di posko kelurahan, dan prosedur koreksi data.
+            </p>
+          </div>
         </div>
-        <div class="tracker-controls">
-          <input id="tracker-search" type="search" class="input search-sm" placeholder="Filter batch or post…" aria-label="Filter warehouse batches" />
-          <div id="status-filter-pills" class="filter-pills" role="tablist" aria-label="Filter batch status"></div>
-        </div>
-      </div>
 
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Batch ID</th>
-              <th>District &amp; Pickup Post</th>
-              <th>Target</th>
-              <th>Dispatched</th>
-              <th>Status</th>
-              <th>Updated</th>
-            </tr>
-          </thead>
-          <tbody id="batch-table-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Citizen Verification & Feedback -->
-    <section id="verification-section" class="panel" aria-labelledby="verify-title">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Community Oversight</p>
-          <h2 id="verify-title" class="section-heading">Citizen Verification &amp; Field Feedback</h2>
-        </div>
-        <span class="pill-badge mono-num" id="verify-count-badge">0 reports logged</span>
-      </div>
-
-      <div class="verify-grid">
-        <form id="verify-form" class="verify-form">
-          <div class="form-row">
-            <div class="field-group">
-              <label for="verify-batch" class="field-label">Batch ID</label>
-              <select id="verify-batch" class="select" required></select>
-            </div>
-            <div class="field-group">
-              <label for="verify-district" class="field-label">District</label>
-              <select id="verify-district" class="select" required>
-                <option value="Semarang Tengah">Semarang Tengah</option>
-                <option value="Banyumanik">Banyumanik</option>
-                <option value="Pedurungan">Pedurungan</option>
-                <option value="Candisari">Candisari</option>
-                <option value="Tembalang">Tembalang</option>
-              </select>
+        <div class="faq-list" id="faq-accordion">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>Bagaimana memastikan NIK saya masuk gelombang distribusi Triwulan IV?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1">
+              Masukkan 16 digit NIK kepala keluarga atau nama kecamatan pada kolom Cek NIK &amp; KPM di bagian atas halaman. Jika NIK tercatat pada DTKS aktif Kota Semarang, sistem menampilkan kode batch gudang, alamat posko pengambilan, serta jadwal gelombang Anda.
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="field-group">
-              <label for="verify-name" class="field-label">Citizen / RT Representative</label>
-              <input id="verify-name" type="text" class="input" placeholder="e.g. Budi Santoso (RT 04)" required />
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Dokumen apa yang wajib dibawa saat pengambilan paket di posko kelurahan?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2" hidden>
+              Bawa e-KTP asli penerima manfaat beserta fotokopi Kartu Keluarga. Apabila kepala keluarga berhalangan hadir karena sakit atau bekerja, pengambilan dapat diwakilkan oleh anggota keluarga lain yang tercantum pada Kartu Keluarga yang sama dengan menunjukkan e-KTP asli wakil.
             </div>
-            <div class="field-group">
-              <label for="verify-status" class="field-label">Field Condition</label>
-              <select id="verify-status" class="select" required>
-                <option value="Verified Complete">Verified Complete</option>
-                <option value="Schedule Delay">Schedule Delay</option>
-                <option value="Quantity Discrepancy">Quantity Discrepancy</option>
-              </select>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Mengapa isi paket kategori Reguler, Penuh, dan Prioritas berbeda?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
+              Kategori Reguler mencakup 4 bahan pokok dasar (beras, minyak, gula, telur). Kategori Penuh menambahkan daging sapi dan susu UHT untuk rumah tangga desil 1 dan 2. Kategori Prioritas menambahkan protein hewani tambahan serta kebutuhan dapur untuk keluarga dengan balita, ibu hamil, atau lansia tunggal.
             </div>
           </div>
 
-          <div class="field-group">
-            <label for="verify-notes" class="field-label">Observation Notes</label>
-            <textarea id="verify-notes" rows="3" class="input" placeholder="Describe package completeness, seal condition, or queue timing…" required></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" id="btn-submit-verify" class="btn btn-primary">Submit Verification</button>
-            <button type="button" id="btn-reset-reports" class="btn btn-ghost">Reset Local Logs</button>
-          </div>
-        </form>
-
-        <div class="verify-log-wrap">
-          <h3 class="sub-heading">Public Verification Ledger</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Batch</th>
-                  <th>Reporter</th>
-                  <th>Condition</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody id="verify-table-body"></tbody>
-            </table>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>Apa langkah warga jika menemukan selisih berat komoditas atau keterlambatan batch?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4" hidden>
+              Laporkan langsung kepada petugas kelurahan di meja timbang ulang sebelum meninggalkan posko, lalu catat kode batch beserta rincian selisih pada formulir Pengawasan Warga &amp; Laporan Lapangan agar terekam dalam audit publik kecamatan.
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="civic-footer">
-    <div class="container footer-inner">
-      <span>Portal Bansos Sembako · Public Aid Transparency Ledger</span>
-      <span id="live-clock" class="mono-num">--:--:-- WIB</span>
+  <footer class="sn-footer">
+    <div class="sn-container sn-footer-inner">
+      <div class="footer-meta">
+        <a href="#top" class="sn-wordmark" style="font-size: 20px;">
+          P<span class="sn-solar-o" aria-hidden="true"></span><span class="sr-only">O</span>RTAL BANSOS
+        </a>
+        <p class="footer-sub">Transparansi Distribusi Bantuan Pangan Sembako · Kota Semarang</p>
+      </div>
+
+      <div class="footer-meta" style="text-align: left;">
+        <p class="footer-credit">Muhammad Sultan Hafidz Herawan</p>
+        <p class="footer-sub">S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS</p>
+      </div>
+
+      <div class="sn-clock-badge tabular">
+        <span class="sn-dot sn-dot-ink" aria-hidden="true"></span>
+        <span id="footer-clock">--:--:-- WIB</span>
+      </div>
     </div>
   </footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="sn-toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
